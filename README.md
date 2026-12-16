@@ -104,10 +104,14 @@ compiler newer than the one this was tested with (GCC 16.2), and
 The C++ port is unit-tested against a fake transport, covering request
 and response marshalling for both ioctl ABIs, the ABI selection probe, the
 driver version check, argument parsing, the exact text the tool prints, and
-the error paths. It has **not** been run against real EC hardware yet. The
-tests pin the struct sizes and ioctl request numbers to the values the
-kernel's definitions produce, but only a run on a CX34 will confirm the whole
-path.
+the error paths. The tests pin the struct sizes and ioctl request numbers to
+the values the kernel's definitions produce.
+
+On a CX34 (kernel 6.18), `get` was run for every tag from 0 to 12 with both
+the C and the C++ binary. Tags 0, 2, 3 and 6 returned identical bytes from
+both. The other tags are not provisioned on this board: both versions
+reported `-1003` and exited with status 1, and the C++ version added the
+`EC result: 3 (INVALID_PARAM)` line. `set` has not been run on hardware.
 
 ## Design of the C++ port
 
